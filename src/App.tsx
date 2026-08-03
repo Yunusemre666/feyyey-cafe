@@ -113,9 +113,10 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#2C2C2C] font-['Plus_Jakarta_Sans'] selection:bg-[#D4AF37]/20 relative">
       
-      {/* NAVBAR */}
-      <nav className="flex justify-between items-center px-6 md:px-10 py-5 border-b border-[#E5E5E5]/60 bg-white/80 backdrop-blur-md sticky top-0 z-40">
-    <h1 className="text-3xl md:text-4xl font-['Great_Vibes'] text-[#D4AF37] font-normal tracking-wide">
+    {/* NAVBAR LOGO */}
+<h1 className="text-3xl md:text-4xl font-['Great_Vibes'] text-[#D4AF37] font-normal tracking-[0.08em]">
+  F e y y e y
+</h1>
       Feyyey
     </h1>
         
