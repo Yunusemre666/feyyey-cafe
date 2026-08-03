@@ -1,6 +1,19 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
-const menuData = [
+// TypeScript Tip Tanımlamaları
+interface MenuItem {
+  id: number;
+  category: string;
+  name: string;
+  price: number;
+  desc: string;
+}
+
+interface CartItem extends MenuItem {
+  count: number;
+}
+
+const menuData: MenuItem[] = [
   // KRUVASANLAR
   { id: 1, category: 'Kruvasan', name: 'Kruvaziyer (Klasik Sade)', price: 140, desc: '72 saat dinlendirilmiş hamur, Fransız tereyağı.' },
   { id: 2, category: 'Kruvasan', name: 'Pralin & Fıstık Dolgulu', price: 210, desc: 'Ev yapımı antep fıstığı kreması, bitter çikolata.' },
@@ -29,24 +42,24 @@ const menuData = [
 ];
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('Kruvasan');
-  const [orderMode, setOrderMode] = useState(false);
-  const [cart, setCart] = useState([]);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<string>('Kruvasan');
+  const [orderMode, setOrderMode] = useState<boolean>(false);
+  const [cart, setCart] = useState<CartItem[]>([]);
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   
   // Ödeme ve Form State'leri
-  const [tableNo, setTableNo] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState('creditCard'); // 'creditCard' veya 'foodCard'
-  const [cardName, setCardName] = useState('');
-  const [cardNumber, setCardNumber] = useState('');
-  const [cardExpiry, setCardExpiry] = useState('');
-  const [cardCvc, setCardCvc] = useState('');
-  const [paymentSuccess, setPaymentSuccess] = useState(false);
+  const [tableNo, setTableNo] = useState<string>('');
+  const [paymentMethod, setPaymentMethod] = useState<string>('creditCard');
+  const [cardName, setCardName] = useState<string>('');
+  const [cardNumber, setCardNumber] = useState<string>('');
+  const [cardExpiry, setCardExpiry] = useState<string>('');
+  const [cardCvc, setCardCvc] = useState<string>('');
+  const [paymentSuccess, setPaymentSuccess] = useState<boolean>(false);
 
   const categories = ['Kruvasan', 'Kahve', 'İçecekler', 'Tatlı'];
   const filteredMenu = menuData.filter(item => item.category === activeTab);
 
-  const addToCart = (product) => {
+  const addToCart = (product: MenuItem) => {
     setCart(prev => {
       const existing = prev.find(item => item.id === product.id);
       if (existing) {
@@ -56,7 +69,7 @@ export default function App() {
     });
   };
 
-  const removeFromCart = (id) => {
+  const removeFromCart = (id: number) => {
     setCart(prev => prev.map(item => {
       if (item.id === id) return { ...item, count: item.count - 1 };
       return item;
@@ -65,15 +78,13 @@ export default function App() {
 
   const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.count), 0);
 
-  // Kart Numarası Formatlama (Her 4 rakamda bir boşluk)
-  const handleCardNumberChange = (e) => {
+  const handleCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value.replace(/\D/g, '').substring(0, 16);
     const formatted = val.match(/.{1,4}/g)?.join(' ') || '';
     setCardNumber(formatted);
   };
 
-  // SKT Formatlama (MM/YY)
-  const handleExpiryChange = (e) => {
+  const handleExpiryChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value.replace(/\D/g, '').substring(0, 4);
     if (val.length >= 3) {
       setCardExpiry(`${val.substring(0, 2)}/${val.substring(2, 4)}`);
@@ -82,7 +93,7 @@ export default function App() {
     }
   };
 
-  const handlePayment = (e) => {
+  const handlePayment = (e: React.FormEvent) => {
     e.preventDefault();
     if (!tableNo || !cardNumber || !cardExpiry || !cardCvc || !cardName) return;
     
@@ -192,7 +203,7 @@ export default function App() {
               <div>
                 <div className="flex justify-between items-baseline mb-2">
                   <h4 className="font-medium text-base text-[#1A1A1A]">{item.name}</h4>
-                  <span className="text-sm font-light text-[#D4AF37] font-semibold">{item.price} TL</span>
+                  <span className="text-sm text-[#D4AF37] font-semibold">{item.price} TL</span>
                 </div>
                 <p className="text-xs text-gray-400 font-light mb-4 leading-relaxed">{item.desc}</p>
               </div>
@@ -210,7 +221,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* DETAYLI ÖDEME & POS POPUP MODAL */}
+      {/* ÖDEME POPUP MODAL */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white w-full max-w-lg p-8 relative shadow-2xl border border-[#D4AF37]/30 max-h-[90vh] overflow-y-auto">
@@ -234,7 +245,6 @@ export default function App() {
                   Masa Hesabı & Ödeme
                 </h4>
 
-                {/* Sepet Özeti */}
                 <div className="bg-[#FAFAFA] p-4 border border-gray-100 mb-6">
                   <h5 className="text-[10px] uppercase tracking-widest text-gray-400 mb-3 font-semibold">Sipariş Özeti</h5>
                   <div className="space-y-2 max-h-32 overflow-y-auto pr-2">
@@ -259,10 +269,7 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Ödeme Formu */}
                 <form onSubmit={handlePayment} className="space-y-4">
-                  
-                  {/* Masa Numarası Seçimi */}
                   <div>
                     <label className="block text-[10px] uppercase tracking-widest text-gray-500 mb-1 font-semibold">Masa Numarası</label>
                     <input 
@@ -275,7 +282,6 @@ export default function App() {
                     />
                   </div>
 
-                  {/* Ödeme Yöntemi Seçimi */}
                   <div>
                     <label className="block text-[10px] uppercase tracking-widest text-gray-500 mb-2 font-semibold">Ödeme Tipi</label>
                     <div className="grid grid-cols-2 gap-3">
@@ -291,12 +297,11 @@ export default function App() {
                         onClick={() => setPaymentMethod('foodCard')}
                         className={`py-2 text-xs border text-center transition ${paymentMethod === 'foodCard' ? 'border-[#D4AF37] bg-[#D4AF37]/10 text-[#D4AF37] font-semibold' : 'border-gray-200 text-gray-500'}`}
                       >
-                        Yemek Kartı (Sodexo/Edenred)
+                        Yemek Kartı
                       </button>
                     </div>
                   </div>
 
-                  {/* Kart Bilgileri */}
                   <div>
                     <label className="block text-[10px] uppercase tracking-widest text-gray-500 mb-1 font-semibold">Kart Üzerindeki İsim</label>
                     <input 
