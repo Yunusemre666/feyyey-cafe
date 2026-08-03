@@ -116,7 +116,7 @@ export default function App() {
       {/* NAVBAR */}
       <nav className="flex justify-between items-center px-6 md:px-10 py-5 border-b border-[#E5E5E5]/60 bg-white/80 backdrop-blur-md sticky top-0 z-40">
     <h1 className="text-3xl md:text-4xl font-['Great_Vibes'] text-[#D4AF37] font-normal tracking-wide">
-      Feyyey
+      Feyyeyy
     </h1>
         
         <div className="flex items-center space-x-4">
